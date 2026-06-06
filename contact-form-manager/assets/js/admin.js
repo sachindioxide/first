@@ -22,6 +22,34 @@
             }
         });
 
+        /* ── Send Test Email ── */
+        $('#cfm-test-email-btn').on('click', function () {
+            var $btn    = $(this);
+            var $result = $('#cfm-test-result');
+            var to      = $.trim($('#cfm-test-email-to').val());
+
+            if (!to) { $result.css('color', 'red').text('Enter a recipient email first.'); return; }
+
+            $btn.prop('disabled', true).text('Sending…');
+            $result.css('color', '').text('');
+
+            $.post(cfmAdmin.ajax_url, {
+                action: 'cfm_send_test_email',
+                nonce:  cfmAdmin.nonce_test_mail,
+                to:     to,
+            }, function (res) {
+                if (res.success) {
+                    $result.css('color', 'green').text('✓ ' + res.data.message);
+                } else {
+                    $result.css('color', 'red').text('✗ ' + (res.data ? res.data.message : 'Unknown error.'));
+                }
+            }).fail(function () {
+                $result.css('color', 'red').text('✗ Network error.');
+            }).always(function () {
+                $btn.prop('disabled', false).text('Send Test Email');
+            });
+        });
+
         /* ── CSV Export ── */
         $('#cfm-export-btn').on('click', function () {
             var rawData = $('#cfm-csv-data').text();

@@ -63,3 +63,15 @@
     white-space: nowrap;
     margin-left: auto;
 }
+
+.cfm-test-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+#cfm-test-result {
+    font-size: 13px;
+}
