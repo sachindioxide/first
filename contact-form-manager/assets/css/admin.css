@@ -1,0 +1,65 @@
+/* ── Contact Form Manager – Admin Styles ── */
+
+.cfm-wrap h1 {
+    margin-bottom: 16px;
+}
+
+.cfm-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.cfm-search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.cfm-search-input {
+    flex: 1;
+    max-width: 400px;
+    padding: 6px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.cfm-count {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.cfm-table-wrap {
+    overflow-x: auto;
+}
+
+.cfm-report-table th a {
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+}
+
+.cfm-report-table th a:hover {
+    color: #0073aa;
+}
+
+.cfm-msg-cell {
+    max-width: 260px;
+    word-break: break-word;
+}
+
+.cfm-toggle-msg {
+    font-size: 12px;
+    margin-left: 4px;
+    color: #0073aa;
+    cursor: pointer;
+}
+
+#cfm-export-btn {
+    white-space: nowrap;
+    margin-left: auto;
+}
