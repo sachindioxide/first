@@ -1,0 +1,147 @@
+/* ============================================================
+   Exam Papers – PDF Viewer Styles
+   ============================================================ */
+
+/* ── Viewer Container ──────────────────────────────────────── */
+.ep-pdf-container {
+    position: relative;
+    background: #525659;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 20px 0;
+    min-height: 400px;
+}
+
+.ep-pdf-canvas {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 2px 16px rgba(0,0,0,.4);
+    display: block;
+    margin: 0 auto;
+    /* Prevent text selection / drag */
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+}
+
+.ep-pdf-loading {
+    color: #fff;
+    padding: 40px;
+    font-size: 1rem;
+}
+
+/* ── Pagination ─────────────────────────────────────────────── */
+.ep-pdf-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+#ep-page-info { color: #fff; font-size: .9rem; min-width: 80px; text-align: center; }
+
+/* ── Toolbar ────────────────────────────────────────────────── */
+.ep-viewer-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+/* ── Paper Meta bar ─────────────────────────────────────────── */
+.ep-paper-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+
+/* ── Ad Overlay ─────────────────────────────────────────────── */
+.ep-ad-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, .75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.ep-ad-overlay-inner {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 700px;
+    width: 95%;
+    box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.ep-ad-overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #1a73e8;
+    color: #fff;
+    font-weight: 600;
+    font-size: .9rem;
+}
+.ep-ad-countdown { font-size: .85rem; opacity: .85; }
+
+.ep-ad-content {
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f3f4;
+    padding: 16px;
+}
+
+.ep-ad-placeholder {
+    width: 100%;
+    min-height: 200px;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: #888;
+    font-size: .9rem;
+}
+.ep-ad-placeholder p { margin: 0; }
+
+.ep-ad-overlay-footer {
+    padding: 12px 16px;
+    text-align: right;
+    border-top: 1px solid #dadce0;
+}
+
+/* ── Auth Box ───────────────────────────────────────────────── */
+.ep-auth-box {
+    padding: 0;
+}
+.ep-auth-box h2 { margin: 0; padding: 20px 24px 0; font-size: 1.3rem; }
+.ep-auth-box p  { padding: 8px 24px; color: #5f6368; }
+.ep-auth-box .ep-btn { margin: 0 4px 20px 0; }
+.ep-auth-box .ep-btn:first-of-type { margin-left: 24px; }
+
+/* ── video-ad ins fill ──────────────────────────────────────── */
+.ep-video-ad-ins {
+    width: 100%;
+    min-height: 200px;
+}
+
+/* ── Share Message ──────────────────────────────────────────── */
+#ep-share-msg {
+    font-size: .85rem;
+    color: #137333;
+    margin-left: 8px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .ep-pdf-container { padding: 8px; }
+    .ep-ad-overlay-inner { border-radius: 8px; }
+    .ep-ad-overlay-header { font-size: .8rem; }
+}

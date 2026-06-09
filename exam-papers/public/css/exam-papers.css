@@ -1,0 +1,146 @@
+/* ============================================================
+   Exam Papers – Archive / Category Styles
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+    --ep-primary:   #1a73e8;
+    --ep-primary-h: #1557b0;
+    --ep-accent:    #f4a422;
+    --ep-bg:        #f8f9fa;
+    --ep-surface:   #ffffff;
+    --ep-text:      #202124;
+    --ep-muted:     #5f6368;
+    --ep-border:    #dadce0;
+    --ep-radius:    10px;
+    --ep-shadow:    0 2px 8px rgba(0,0,0,.10);
+    --ep-shadow-h:  0 6px 20px rgba(0,0,0,.15);
+}
+
+/* ── Shared Buttons ────────────────────────────────────────── */
+.ep-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 4px;
+    border: 1px solid var(--ep-border);
+    background: var(--ep-surface);
+    color: var(--ep-text);
+    font-size: .9rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, color .2s, box-shadow .2s;
+}
+.ep-btn:hover { background: var(--ep-bg); }
+.ep-btn-primary {
+    background: var(--ep-primary);
+    color: #fff;
+    border-color: var(--ep-primary);
+}
+.ep-btn-primary:hover { background: var(--ep-primary-h); color: #fff; }
+.ep-btn-icon { padding: 6px 12px; font-size: 1rem; }
+
+/* ── Papers Grid ───────────────────────────────────────────── */
+.ep-papers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* ── Paper Card ────────────────────────────────────────────── */
+.ep-paper-card {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: var(--ep-radius);
+    box-shadow: var(--ep-shadow);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, opacity .3s;
+    opacity: 0;
+    transform: translateY(12px);
+    text-decoration: none;
+    color: var(--ep-text);
+    display: flex;
+    flex-direction: column;
+}
+.ep-paper-card.ep-visible { opacity: 1; transform: translateY(0); }
+.ep-paper-card:hover { box-shadow: var(--ep-shadow-h); transform: translateY(-3px); }
+
+.ep-card-thumb { width: 100%; height: 130px; background: var(--ep-bg); overflow: hidden; }
+.ep-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ep-card-thumb .ep-thumb-placeholder {
+    width: 100%; height: 100%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 2.5rem; color: var(--ep-primary); background: #e8f0fe;
+}
+
+.ep-card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+.ep-card-title { font-size: .95rem; font-weight: 600; margin: 0 0 6px; line-height: 1.4; }
+.ep-card-tags  { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; padding-top: 8px; }
+.ep-card-year  { font-size: .8rem; color: var(--ep-muted); }
+
+/* ── Meta Badges ───────────────────────────────────────────── */
+.ep-meta-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
+    margin: 2px;
+}
+.ep-year-badge { background: #e8f0fe; color: #1a73e8; }
+.ep-type-badge { background: #fce8b2; color: #e37400; }
+.ep-demo-badge { background: #ceead6; color: #137333; }
+.ep-cat-badge  { background: #fce4ec; color: #c62828; }
+.ep-cat-badge a, .ep-tag-badge a { color: inherit; text-decoration: none; }
+.ep-tag-badge  { background: #ede7f6; color: #4527a0; }
+
+/* ── Category Grid ─────────────────────────────────────────── */
+.ep-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.ep-category-card {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: var(--ep-radius);
+    padding: 20px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ep-text);
+    box-shadow: var(--ep-shadow);
+    transition: transform .2s, box-shadow .2s, opacity .3s;
+    opacity: 0;
+    transform: translateY(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.ep-category-card.ep-visible { opacity: 1; transform: translateY(0); }
+.ep-category-card:hover { box-shadow: var(--ep-shadow-h); transform: translateY(-3px); color: var(--ep-primary); }
+.ep-cat-name { font-weight: 600; font-size: .95rem; }
+.ep-cat-count { font-size: .8rem; color: var(--ep-muted); }
+
+/* ── Ad Wrappers ───────────────────────────────────────────── */
+.ep-ad-wrapper { margin: 16px 0; text-align: center; }
+.ep-ad-top-banner, .ep-ad-bottom-banner { width: 100%; }
+.ep-ad-sidebar { width: 300px; max-width: 100%; }
+
+/* ── Register Link ─────────────────────────────────────────── */
+.ep-register-link { margin-top: 12px; font-size: .9rem; }
+
+/* ── Archive Header ────────────────────────────────────────── */
+.ep-archive-header { margin-bottom: 24px; }
+.ep-archive-header h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.ep-archive-desc { color: var(--ep-muted); }
+
+/* ── Breadcrumbs ───────────────────────────────────────────── */
+.ep-breadcrumbs { font-size: .85rem; color: var(--ep-muted); margin-bottom: 16px; }
+.ep-breadcrumbs a { color: var(--ep-primary); text-decoration: none; }
+.ep-breadcrumbs a:hover { text-decoration: underline; }
+.ep-breadcrumbs span + span::before { content: ' › '; }
+
+/* ── No PDF Message ────────────────────────────────────────── */
+.ep-no-pdf { padding: 20px; background: var(--ep-bg); border-radius: var(--ep-radius); color: var(--ep-muted); }
